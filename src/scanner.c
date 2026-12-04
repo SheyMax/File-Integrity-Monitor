@@ -15,13 +15,15 @@ void scan_dir(char* repository, File_list* fl){
         if(entry->d_type == DT_REG){
 
             if(fl->capacity == 0){
-                fl = realloc(fl, 256*sizeof(File));
+                fl->list = realloc(fl->list, 256*sizeof(File));
                 fl->capacity = 256;
                 // Ajouter le fichier dans le tableau list de fl
                 fl->capacity--;
+                fl->length++;
             } else{
                 // Ajouter le fichier dans le tableau list de fl
                 fl->capacity--;
+                fl->length++;
             }
         } else if(entry->d_type == DT_DIR && (entry->d_name != "." || entry->d_name != "..")){
             scan_dir(entry->d_name, fl);
