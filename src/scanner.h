@@ -11,9 +11,10 @@ struct file_list{
 
     File* list;
     int length;
+    int capacity;
 };
 typedef struct file_list File_list;
 
-File_list scan(char* path);
+void scan_dir(char* repository, File_list* list);
 
 #endif
