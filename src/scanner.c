@@ -1,9 +1,4 @@
 #include "scanner.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <dirent.h> // dir explorer
-#include <sys/stat.h> // get data from files
-#include <unistd.h> // make system calls
 
 void scan_dir(char* repository, File_list* fl){
 
@@ -25,8 +20,13 @@ void scan_dir(char* repository, File_list* fl){
                 fl->capacity--;
                 fl->length++;
             }
-        } else if(entry->d_type == DT_DIR && (entry->d_name != "." || entry->d_name != "..")){
-            scan_dir(entry->d_name, fl);
+        } else if(entry->d_type == DT_DIR && (strcmp(entry->d_name, ".") && strcmp(entry->d_name, ".."))){
+            char* updated_repository = malloc(strlen(repository) + strlen(entry->d_name) + 2);
+            strcpy(updated_repository, repository);
+            strcat(updated_repository, "/");
+            strcat(updated_repository, entry->d_name);
+            scan_dir(updated_repository, fl);
+            free(updated_repository);
         }
     }
 
