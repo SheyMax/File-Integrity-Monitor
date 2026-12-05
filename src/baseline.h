@@ -7,6 +7,6 @@
 #include "hasher.h"
 #include <string.h>
 
-void create_baseline(File_list fl);
+void baseline_create(File_list fl);
 
 #endif

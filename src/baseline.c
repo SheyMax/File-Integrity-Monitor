@@ -1,6 +1,6 @@
 #include "baseline.h"
 
-void create_baseline(File_list fl){
+void baseline_create(File_list fl){
 
     FILE* f = fopen("baseline.txt", "w");
 
