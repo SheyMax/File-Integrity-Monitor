@@ -21,5 +21,6 @@ struct file_list{
 typedef struct file_list File_list;
 
 void scan_dir(char* repository, File_list* list);
+void scan_add(char* file_path, File_list* fl);
 
 #endif

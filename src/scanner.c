@@ -8,20 +8,11 @@ void scan_dir(char* repository, File_list* fl){
     while((entry = readdir(directory)) != NULL){
 
         if(entry->d_type == DT_REG){
-            if(fl->capacity == 0){
-                fl->list = realloc(fl->list, (fl->length+256)*sizeof(File));
-                fl->capacity = 256;
-            }
-                char* file_path = malloc(strlen(repository) + strlen(entry->d_name) + 2);
-                strcpy(file_path, repository);
-                strcat(file_path, "/");
-                strcat(file_path, entry->d_name);
-                File f;
-                f.path = file_path;
-                fl->list[fl->length] = f;
-
-                fl->capacity--;
-                fl->length++;
+            char* file_path = malloc(strlen(repository) + strlen(entry->d_name) + 2);
+            strcpy(file_path, repository);
+            strcat(file_path, "/");
+            strcat(file_path, entry->d_name);
+            scan_add(file_path, fl);
 
         } else if(entry->d_type == DT_DIR && (strcmp(entry->d_name, ".") && strcmp(entry->d_name, ".."))){
             char* updated_repository = malloc(strlen(repository) + strlen(entry->d_name) + 2);
@@ -33,4 +24,19 @@ void scan_dir(char* repository, File_list* fl){
         }
     }
     closedir(directory);
+}
+
+void scan_add(char* file_path, File_list* fl){
+
+    File f;
+    f.path = file_path;
+
+    if(fl->capacity == 0){
+        fl->list = realloc(fl->list, (fl->length+256)*sizeof(File));
+        fl->capacity = 256;
+    }
+
+    fl->list[fl->length] = f;
+    fl->capacity--;
+    fl->length++;
 }
