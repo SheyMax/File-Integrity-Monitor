@@ -3,6 +3,10 @@
 void scan_dir(char* repository, File_list* fl){
 
     DIR* directory = opendir(repository);
+    if (directory == NULL) {
+        perror("Error opening directory");
+        return;
+    }
 
     struct dirent* entry;
     while((entry = readdir(directory)) != NULL){
@@ -17,6 +21,7 @@ void scan_dir(char* repository, File_list* fl){
             strcat(file_path, "/");
             strcat(file_path, entry->d_name);
             scan_add(file_path, fl);
+            free(file_path);
 
         } else if(entry->d_type == DT_DIR && (strcmp(entry->d_name, ".") && strcmp(entry->d_name, ".."))){
             char* updated_repository = malloc(strlen(repository) + strlen(entry->d_name) + 2);
@@ -37,7 +42,11 @@ void scan_dir(char* repository, File_list* fl){
 void scan_add(char* file_path, File_list* fl){
 
     File f;
-    f.path = file_path;
+    f.path = strdup(file_path);
+    if (f.path == NULL) {
+            printf("Memory allocation error\n");
+            return;
+        }
 
     if(fl->capacity == 0){
         fl->list = realloc(fl->list, (fl->length+256)*sizeof(File));

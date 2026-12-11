@@ -31,13 +31,13 @@ int main(){
         scanf("%d", &nb);
 
         switch(nb){
-            case 1 : 
+            case 1 : {
                 int choosing = 1;
                 while(choosing){
                     int choice;
                     printf("1 - Add directory\n");
                     printf("2 - Add file\n");
-                    printf("3 - Exit");
+                    printf("3 - Exit\n");
                     printf("Enter choice : ");
                     scanf("%d", &choice);
                     if(choice == 1){
@@ -53,26 +53,26 @@ int main(){
                     } else if(choice == 3){
                         choosing = 0;
                     } else{
-                        printf("Incorrect input");
+                        printf("Incorrect input\n");
                     }
                 }
-                break;
-            case 2 :
+                break;}
+            case 2 :{
                 int freq_tmp;
                 printf("Enter a frequency (in s) : ");
                 scanf("%d", &freq_tmp);
                 if(freq_tmp <= 0){
-                    printf("Invalid frequency");
+                    printf("Invalid frequency\n");
                 } else{
                     frequency = freq_tmp;
                 }
-                break;
+                break;}
             case 3 :
                 if(fl.length == 0){
-                    printf("Cannot launch : no file added");
+                    printf("Cannot launch : no file added\n");
                 } else{
                     baseline_create(fl);
-                    printf("CTRL + C to stop monitor");
+                    printf("CTRL + C to stop monitor\n");
                     while(1){
                         detector_manual(fl);
                         sleep(frequency);
@@ -80,6 +80,9 @@ int main(){
                 }
                 break;
             case 4 :
+                for (int i = 0; i < fl.length; i++) {
+                    free(fl.list[i].path);
+                }
                 free(fl.list);
                 return 0;
         }
