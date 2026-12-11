@@ -1,25 +1,34 @@
-#include "baseline.H"
+#include "baseline.h"
 #include "detector.h"
 #include "hasher.h"
 #include "scanner.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 int main(){
+
+    File_list fl;
+    fl.list = malloc(256*sizeof(File));
+    if (fl.list == NULL) {
+        printf("Memory allocation error\n");
+        return 1;
+    }
+    fl.capacity = 256;
+    fl.length = 0;
+    int frequency = 1;
 
     while(1){
 
         int nb;
-        File_list fl;
-        fl.list = malloc(256*sizeof(File));
-        fl.capacity = 256;
-        fl.length = 0;
-        int frequency = 1;
 
         printf("FMI : \n");
         printf("1 - Select files/folders\n");
         printf("2 - Configure frequency\n");
         printf("3 - Launch\n");
         printf("4 - Exit\n");
-        scanf("Enter choice : %d", &nb);
+        printf("Enter choice : ");
+        scanf("%d", &nb);
 
         switch(nb){
             case 1 : 
@@ -29,38 +38,53 @@ int main(){
                     printf("1 - Add directory\n");
                     printf("2 - Add file\n");
                     printf("3 - Exit");
-                    scanf("Enter choise : %d", &choice);
+                    printf("Enter choice : ");
+                    scanf("%d", &choice);
                     if(choice == 1){
-                        char* path;
-                        scanf("Enter path : %s", path);
+                        char path[512];
+                        printf("Enter path : ");
+                        scanf("%511s", path);
                         scan_dir(path, &fl);
-                    } else if(choise == 2){
-                        char* path;
-                        scanf("Enter path : %s", path);
+                    } else if(choice == 2){
+                        char path[512];
+                        printf("Enter path : ");
+                        scanf("%511s", path);  
                         scan_add(path, &fl);
-                    } else if(choise == 3){
-                        choosing = 1;
+                    } else if(choice == 3){
+                        choosing = 0;
                     } else{
                         printf("Incorrect input");
                     }
                 }
+                break;
             case 2 :
-                scanf("Enter a frequency (in s) : %d", &frequency);
+                int freq_tmp;
+                printf("Enter a frequency (in s) : ");
+                scanf("%d", &freq_tmp);
+                if(freq_tmp <= 0){
+                    printf("Invalid frequency");
+                } else{
+                    frequency = freq_tmp;
+                }
+                break;
             case 3 :
                 if(fl.length == 0){
                     printf("Cannot launch : no file added");
                 } else{
                     baseline_create(fl);
-                    int choice = 1;
-                    while(choice){
-                        
+                    printf("CTRL + C to stop monitor");
+                    while(1){
+                        detector_manual(fl);
+                        sleep(frequency);
                     }
                 }
+                break;
             case 4 :
-                return;
+                free(fl.list);
+                return 0;
         }
     }
 
-
+    free(fl.list);
     return 0;
 }
