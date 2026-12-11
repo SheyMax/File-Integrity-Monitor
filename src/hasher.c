@@ -21,6 +21,10 @@ char* hash(File f){
     fclose(file);
 
     char* result = malloc(65);
+    if (result == NULL) {
+        printf("Memory allocation error\n");
+        return 1;
+    }
     for(int i = 0; i < 32; i++){
         sprintf(&result[2*i], "%02x", digest[i]);
     }

@@ -9,6 +9,10 @@ void scan_dir(char* repository, File_list* fl){
 
         if(entry->d_type == DT_REG){
             char* file_path = malloc(strlen(repository) + strlen(entry->d_name) + 2);
+            if (file_path == NULL) {
+                printf("Memory allocation error\n");
+                return;
+            }
             strcpy(file_path, repository);
             strcat(file_path, "/");
             strcat(file_path, entry->d_name);
@@ -16,6 +20,10 @@ void scan_dir(char* repository, File_list* fl){
 
         } else if(entry->d_type == DT_DIR && (strcmp(entry->d_name, ".") && strcmp(entry->d_name, ".."))){
             char* updated_repository = malloc(strlen(repository) + strlen(entry->d_name) + 2);
+            if (updated_repository == NULL) {
+                printf("Memory allocation error\n");
+                return;
+            }
             strcpy(updated_repository, repository);
             strcat(updated_repository, "/");
             strcat(updated_repository, entry->d_name);
@@ -33,6 +41,10 @@ void scan_add(char* file_path, File_list* fl){
 
     if(fl->capacity == 0){
         fl->list = realloc(fl->list, (fl->length+256)*sizeof(File));
+        if (fl->list == NULL) {
+            printf("Memory allocation error\n");
+            return;
+        }
         fl->capacity = 256;
     }
 
