@@ -3,7 +3,7 @@
 char* hash(File f){
 
     EVP_MD_CTX* context = EVP_MD_CTX_new();
-    EVP_Digest_Init_ex(context, EVP_sha256(), NULL);
+    EVP_DigestInit_ex(context, EVP_sha256(), NULL);
 
     FILE* file = fopen(f.path, "rb");
     char buffer[4096];
