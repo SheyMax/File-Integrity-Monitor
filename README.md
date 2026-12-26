@@ -14,6 +14,7 @@ A lightweight C utility for monitoring the integrity of files and directories on
 This project requires `gcc` and the OpenSSL development headers (`libssl-dev` on Debian/Ubuntu).
 
 ```bash
+cd src
 gcc main.c scanner.c hasher.c baseline.c detector.c -o fim -lcrypto
 ```
 
