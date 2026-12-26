@@ -6,6 +6,23 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+// Reads an integer, returns 1 if valid, 0 otherwise
+static int read_int(int* value){
+
+    int result = scanf("%d", value);
+    if(result == EOF){ // CTRL + D : no more input to read
+        printf("\n");
+        exit(0);
+    }
+    if(result != 1){
+        // Discard the invalid line, otherwise scanf would read it again forever
+        int c;
+        while((c = getchar()) != '\n' && c != EOF);
+        return 0;
+    }
+    return 1;
+}
+
 int main(){
 
     File_list fl;
@@ -28,7 +45,10 @@ int main(){
         printf("3 - Launch\n");
         printf("4 - Exit\n");
         printf("Enter choice : ");
-        scanf("%d", &nb);
+        if(!read_int(&nb)){
+            printf("Incorrect input\n");
+            continue;
+        }
 
         switch(nb){
             case 1 : {
@@ -39,7 +59,10 @@ int main(){
                     printf("2 - Add file\n");
                     printf("3 - Exit\n");
                     printf("Enter choice : ");
-                    scanf("%d", &choice);
+                    if(!read_int(&choice)){
+                        printf("Incorrect input\n");
+                        continue;
+                    }
                     if(choice == 1){
                         char path[512];
                         printf("Enter path : ");
@@ -60,8 +83,7 @@ int main(){
             case 2 :{
                 int freq_tmp;
                 printf("Enter a frequency (in s) : ");
-                scanf("%d", &freq_tmp);
-                if(freq_tmp <= 0){
+                if(!read_int(&freq_tmp) || freq_tmp <= 0){
                     printf("Invalid frequency\n");
                 } else{
                     frequency = freq_tmp;
@@ -85,6 +107,8 @@ int main(){
                 }
                 free(fl.list);
                 return 0;
+            default :
+                printf("Incorrect input\n");
         }
     }
 
