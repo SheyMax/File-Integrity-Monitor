@@ -11,12 +11,19 @@ A lightweight C utility for monitoring the integrity of files and directories on
 
 ## Prerequisites and Compilation
 
-This project requires `gcc` and the OpenSSL development headers (`libssl-dev` on Debian/Ubuntu).
+This project requires `gcc`, `make` and the OpenSSL development headers. On Debian/Ubuntu:
 
 ```bash
-cd src
-gcc main.c scanner.c hasher.c baseline.c detector.c -o fim -lcrypto
+sudo apt install build-essential libssl-dev
 ```
+
+Then compile from the root of the repository:
+
+```bash
+make
+```
+
+To remove the generated files, run `make clean`.
 
 ## Usage
 
@@ -42,6 +49,6 @@ The interactive menu allows you to:
 
 * Use the Linux `inotify` API for real-time, event-driven monitoring.
 * Full file lifecycle management (creation, modification, deletion, permission changes).
-* Add a `Makefile` and support for command-line arguments.
+* Support for command-line arguments.
 * Proper signal handling (`SIGINT`) to ensure clean memory deallocation.
 * Export logs in a standard format (Syslog / JSON) and secure the baseline file.
